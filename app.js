@@ -1,0 +1,10 @@
+import express from "express";
+import cors from "cors";
+import petRoutes from "./src/routes/pestRoutes.js";
+import medicineRoutes from "./src/routes/medicineRoutes.js";
+const app = express();
+app.use(cors());
+app.use(express.json());
+app.use("/pets", petRoutes);
+app.use("/medicines", medicineRoutes);
+export default app;
